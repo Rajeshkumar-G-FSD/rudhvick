@@ -5,6 +5,7 @@ import { setDoc, serverTimestamp, collection, query, orderBy, onSnapshot, update
 import { auth, db, contentRef, loadContent, toImageUrl, usernameToEmail } from '@/lib/firebase';
 import { defaultContent, type SiteContent } from '@/lib/content';
 import { Header, Footer } from '@/components/Site';
+import { LeadsInbox } from '@/components/LeadsInbox';
 import { Save, LogOut, RefreshCw, ExternalLink, Undo2, Trash2, Mail, Phone } from 'lucide-react';
 
 /** Front-page image boxes: the image plus the text shown with it on the website. */
@@ -130,7 +131,7 @@ function EnquiriesInbox() {
 
   return (
     <section className="admin-card">
-      <h2>1. Enquiries {count('New') > 0 && <small style={{ color: 'var(--blue)' }}>({count('New')} new)</small>}</h2>
+      <h2>Contact form enquiries {count('New') > 0 && <small style={{ color: 'var(--blue)' }}>({count('New')} new)</small>}</h2>
       <p>Submitted from the website’s Contact page. New enquiries appear here automatically.</p>
       <div className="enquiry-filter">
         {['All', ...STATUSES].map(s => <button key={s} className={filter === s ? 'active' : ''} onClick={() => setFilter(s)}>{s} ({count(s)})</button>)}
@@ -228,10 +229,12 @@ export default function AdminPage() {
         <button className="btn outline-dark" onClick={() => signOut(auth)}><LogOut size={17} /> Sign out</button>
       </div>
 
+      <LeadsInbox onError={friendlyError} />
+
       <EnquiriesInbox />
 
       <section className="admin-card">
-        <h2>2. Front page images</h2>
+        <h2>Front page images</h2>
         <p>Paste an image link or a Google Drive share link, edit the name and description, then click <b>Save</b>. Google Drive files must be shared as <b>“Anyone with the link”</b>.</p>
         <div className="image-slots">
           {slots.map(s => <ImageSlot key={s.key} slot={s} content={content} onSave={publish} />)}
@@ -240,7 +243,7 @@ export default function AdminPage() {
 
       <section className="admin-card">
         <div className="editor-heading">
-          <div><h2>3. Advanced: edit all website content</h2><p>Text, navigation, brand categories, feature lists and every image path.</p></div>
+          <div><h2>Advanced: edit all website content</h2><p>Text, navigation, brand categories, feature lists and every image path.</p></div>
           <button className="btn outline-dark" onClick={() => setJson(JSON.stringify(defaultContent, null, 2))}><RefreshCw size={16} /> Reset draft</button>
         </div>
         <textarea className="json-editor" spellCheck={false} value={json} onChange={e => setJson(e.target.value)} />
@@ -248,7 +251,7 @@ export default function AdminPage() {
       </section>
 
       <section className="admin-card">
-        <h2>4. Quick links</h2>
+        <h2>Quick links</h2>
         <p><a href="/" target="_blank">Open live website <ExternalLink size={14} /></a>　<a href="/brands" target="_blank">View brand pages <ExternalLink size={14} /></a></p>
       </section>
     </main><Footer /></>

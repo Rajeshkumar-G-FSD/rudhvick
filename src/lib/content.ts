@@ -6,7 +6,7 @@ export type Brand = {
 };
 const makeCats=(slug:string,names:string[],subs:string[]=[]):Category[]=>names.map((title,i)=>({title,subtitle:subs[i]||'',image:`/images/${slug}-cat-${i+1}.jpg`}));
 export const defaultContent = {
-  company:{name:'RIDHVICK APPARELS',logoText:'RIDHVICK',tagline:'Complete Apparel Solutions for Institutions & Industries',email:'sales@ridhvickapparels.in',phone:'+91 95001 11321',address:'Tamil Nadu, India'},
+  company:{name:'RIDHVICK APPARELS',logoText:'RIDHVICK',tagline:'Complete Apparel Solutions for Institutions & Industries',email:'sales@ridhvickapparels.in',phone:'+91 95001 11321',whatsapp:'919500111321',address:'Tamil Nadu, India'},
   navigation:[{label:'Home',href:'/'},{label:'About',href:'/about'},{label:'Our Brands',href:'/brands'},{label:'Manufacturing',href:'/manufacturing'},{label:'Product Catalogue',href:'/catalogue'},{label:'Sustainability',href:'/sustainability'},{label:'Contact',href:'/contact'}],
   home:{eyebrow:'RIDHVICK APPARELS',title:'Complete Apparel Solutions for Institutions & Industries',subline:'Uniforms  |  Workwear  |  Sportswear  |  Branded Fabrics',heroImage:'/images/home-hero.jpg',factoryImage:'/images/home-factory.jpg',stats:['6 Premium Brands','Complete Apparel Range','In-house Manufacturing','Quality Assured','Sustainable Practices','Trusted by Institutions & Industries'],strengthTitle:'Our Strength',strengthText:'Integrated design, fabric sourcing and manufacturing for large-scale and customized apparel requirements.',brandsIntro:'A specialized portfolio of apparel brands for diverse needs.'},
   brands:[
