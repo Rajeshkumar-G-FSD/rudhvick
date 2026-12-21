@@ -2,7 +2,8 @@
 import { useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } from 'firebase/auth';
 import { setDoc, serverTimestamp, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc, doc, type Timestamp } from 'firebase/firestore';
-import { auth, db, contentRef, loadContent, toImageUrl, usernameToEmail } from '@/lib/firebase';
+import { auth, db, contentRef, loadContent, toImageUrl, usernameToEmail, checkImage } from '@/lib/firebase';
+import { BrandProductsEditor } from '@/components/BrandProductsEditor';
 import { defaultContent, type SiteContent } from '@/lib/content';
 import { Header, Footer } from '@/components/Site';
 import { LeadsInbox } from '@/components/LeadsInbox';
@@ -31,17 +32,6 @@ const slots: Slot[] = [
     fields: [brand(b.slug, 'name', 'Brand name'), brand(b.slug, 'tagline', 'Title (shown on card)'), brand(b.slug, 'description', 'Description (brand page)', true)],
   })),
 ];
-
-/** Resolve once the browser has loaded the image, so broken links are caught before saving. */
-function checkImage(url: string) {
-  return new Promise<void>((resolve, reject) => {
-    const img = new Image();
-    const timer = setTimeout(() => reject(new Error('Timed out loading the image.')), 15000);
-    img.onload = () => { clearTimeout(timer); resolve(); };
-    img.onerror = () => { clearTimeout(timer); reject(new Error('That link did not load as an image. For Google Drive, set sharing to "Anyone with the link".')); };
-    img.src = url;
-  });
-}
 
 function friendlyError(e: any): string {
   const code: string = e?.code || '';
@@ -232,6 +222,8 @@ export default function AdminPage() {
       <LeadsInbox onError={friendlyError} />
 
       <EnquiriesInbox />
+
+      <BrandProductsEditor content={content} onSave={publish} onError={friendlyError} />
 
       <section className="admin-card">
         <h2>Front page images</h2>

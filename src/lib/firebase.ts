@@ -58,3 +58,14 @@ export function toImageUrl(input: string): string {
   }
   return s;
 }
+
+/** Resolve once the browser has loaded the image, so broken links are caught before saving. */
+export function checkImage(url: string) {
+  return new Promise<void>((resolve, reject) => {
+    const img = new Image();
+    const timer = setTimeout(() => reject(new Error('Timed out loading the image.')), 15000);
+    img.onload = () => { clearTimeout(timer); resolve(); };
+    img.onerror = () => { clearTimeout(timer); reject(new Error('That link did not load as an image. For Google Drive, set sharing to "Anyone with the link".')); };
+    img.src = url;
+  });
+}

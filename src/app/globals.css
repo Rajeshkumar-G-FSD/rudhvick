@@ -76,3 +76,23 @@
 .chat-btn:disabled,.chat-send:disabled{opacity:.6;cursor:default}
 @media(max-width:720px){.chat-panel{right:12px;bottom:84px;height:calc(100vh - 110px)}.chat-fab{right:14px;bottom:14px}}
 .lead-meeting{display:flex;align-items:center;gap:6px;font-size:14px;color:#075e54;background:#e7fbe9;border-radius:8px;padding:6px 10px;justify-self:start}
+
+/* Product range cards: photo box matches the 3:2 product images so items show whole */
+.category-photo,.category-card .category-photo{height:auto;aspect-ratio:3/2;background-repeat:no-repeat;background-color:#f0f3f8}
+
+/* Product range grid grows with the number of products (desktop); tablet/mobile keep 5 / 3 columns */
+@media(min-width:1101px){.category-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+
+/* Admin: brand product editor */
+.product-rows{display:grid;gap:10px;margin-top:14px}
+.product-row{display:grid;grid-template-columns:120px 1fr auto;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px}
+.product-add{margin-top:14px;border-style:dashed;background:var(--pale)}
+.product-thumb{width:120px;aspect-ratio:3/2;border-radius:8px;background:#e9edf3 center/cover no-repeat}
+.product-fields{display:grid;gap:6px;min-width:0}
+.product-fields input{padding:8px 10px;border:1px solid #cbd3df;border-radius:8px;font:inherit;font-size:14px;width:100%}
+.product-replace{display:flex;gap:6px}
+.product-replace .btn{padding:7px 12px}
+.product-actions{display:flex;gap:6px;flex-wrap:wrap}
+.product-actions .btn{padding:8px 10px}
+.product-actions .btn:disabled{opacity:.4}
+@media(max-width:720px){.product-row{grid-template-columns:1fr}.product-thumb{width:100%}}
