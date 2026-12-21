@@ -1,0 +1,84 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAdmin() {
+      return request.auth != null
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function reqStr(d, key, max) {
+      return key in d && d[key] is string && d[key].size() > 0 && d[key].size() <= max;
+    }
+    function optStr(d, key, max) {
+      return !(key in d) || (d[key] is string && d[key].size() <= max);
+    }
+    function validImageUrl(d) {
+      return d.imageUrl is string && d.imageUrl.size() <= 2000 && d.imageUrl.matches('https://.+');
+    }
+    function validProduct(d) {
+      return d.brand in ['AVRO', 'PARQUE', 'REZON', 'WEAVORA', 'CREWON', 'VAYRO']
+        && reqStr(d, 'category', 200)
+        && reqStr(d, 'name', 200)
+        && optStr(d, 'description', 2000)
+        && d.published is bool
+        && validImageUrl(d);
+    }
+
+    // Document ID = the admin's Firebase Authentication UID. Created by hand in the console.
+    match /admins/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // Website content saved from the admin panel (/admin): images, headings, brand names
+    // and descriptions, stored as one JSON string in site/content. Anyone can read; only admins can save.
+    match /site/{docId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && docId == 'content'
+        && request.resource.data.keys().hasOnly(['json', 'updatedAt', 'updatedBy'])
+        && request.resource.data.json is string
+        && request.resource.data.json.size() > 0
+        && request.resource.data.json.size() <= 900000
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    // Product images added from the admin panel.
+    match /products/{productId} {
+      allow read: if resource.data.published == true || isAdmin();
+      allow create, update: if isAdmin() && validProduct(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // Website images (banner, manufacturing, brand covers). Document ID = slot id.
+    match /siteImages/{slotId} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+        && slotId in ['home-hero', 'manufacturing', 'brand-avro', 'brand-parque', 'brand-rezon', 'brand-weavora', 'brand-crewon', 'brand-vayro']
+        && validImageUrl(request.resource.data);
+      allow delete: if isAdmin();
+    }
+
+    // B2B enquiry form on the Contact page: anyone can submit; only admins can read, change status or delete.
+    match /enquiries/{enquiryId} {
+      allow create: if request.resource.data.keys().hasOnly(['company', 'name', 'email', 'phone', 'brand', 'product', 'quantity', 'location', 'message', 'status', 'createdAt'])
+        && reqStr(request.resource.data, 'company', 200)
+        && reqStr(request.resource.data, 'name', 200)
+        && reqStr(request.resource.data, 'email', 200)
+        && reqStr(request.resource.data, 'phone', 50)
+        && optStr(request.resource.data, 'brand', 100)
+        && optStr(request.resource.data, 'product', 200)
+        && optStr(request.resource.data, 'quantity', 100)
+        && optStr(request.resource.data, 'location', 200)
+        && optStr(request.resource.data, 'message', 5000)
+        && request.resource.data.status == 'New'
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+      // Admins can only change the status; the customer's details stay as submitted.
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['New', 'Contacted', 'Quoted', 'Closed'];
+    }
+  }
+}
