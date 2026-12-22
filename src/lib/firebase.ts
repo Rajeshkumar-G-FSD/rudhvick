@@ -32,6 +32,7 @@ export function mergeContent(saved: Partial<SiteContent> | undefined): SiteConte
     ...saved,
     company: { ...defaultContent.company, ...saved.company },
     home: { ...defaultContent.home, ...saved.home },
+    about: { ...defaultContent.about, ...saved.about },
     pages: { ...defaultContent.pages, ...saved.pages },
   } as SiteContent;
 }

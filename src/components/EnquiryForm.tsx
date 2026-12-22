@@ -4,6 +4,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { db } from '@/lib/firebase';
 import { defaultContent } from '@/lib/content';
 import { Send } from 'lucide-react';
+import { AnimHeading } from '@/components/anim';
 
 /** Field names must match the "enquiries" rule in firestore.rules. */
 const empty = { company: '', name: '', email: '', phone: '', brand: '', product: '', quantity: '', location: '', message: '' };
@@ -34,7 +35,7 @@ export function EnquiryForm() {
 
   if (state === 'sent') return (
     <div className="enquiry-form enquiry-done">
-      <h2>Thank you!</h2>
+      <AnimHeading text="Thank you!"/>
       <p>Your enquiry has been received. Our team will contact you shortly.</p>
       <button className="btn outline-dark" onClick={() => setState('idle')}>Send another enquiry</button>
     </div>
@@ -42,7 +43,7 @@ export function EnquiryForm() {
 
   return (
     <form className="enquiry-form" onSubmit={submit}>
-      <h2>B2B Enquiry</h2>
+      <AnimHeading text="B2B Enquiry"/>
       <div className="enquiry-grid">
         <label>Company / Institution *<input required value={form.company} onChange={set('company')} /></label>
         <label>Your name *<input required autoComplete="name" value={form.name} onChange={set('name')} /></label>

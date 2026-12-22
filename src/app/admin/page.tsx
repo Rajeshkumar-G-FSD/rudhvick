@@ -22,9 +22,21 @@ const brand = (slug: string, k: 'heroImage' | 'name' | 'tagline' | 'description'
   get: c => c.brands.find(x => x.slug === slug)?.[k] || '',
   set: (c, v) => ({ ...c, brands: c.brands.map(x => (x.slug === slug ? { ...x, [k]: v } : x)) }),
 });
+const about = (k: 'heroImage' | 'title' | 'approach', label: string, multiline = false): Field => ({
+  label, multiline,
+  get: c => String(c.about?.[k] ?? ''),
+  set: (c, v) => ({ ...c, about: { ...c.about, [k]: v } }),
+});
+/** The About intro is a list of paragraphs; edit it as one text box with a blank line between paragraphs. */
+const aboutIntro: Field = {
+  label: 'Intro (blank line between paragraphs)', multiline: true,
+  get: c => (c.about?.paragraphs || []).join('\n\n'),
+  set: (c, v) => ({ ...c, about: { ...c.about, paragraphs: v.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean) } }),
+};
 const slots: Slot[] = [
   { key: 'home-hero', label: 'Home – main banner', image: home('heroImage', 'Image'), fields: [home('title', 'Heading', true), home('subline', 'Sub-line')] },
   { key: 'home-factory', label: 'Home – "Our Strength" section', image: home('factoryImage', 'Image'), fields: [home('strengthTitle', 'Heading'), home('strengthText', 'Description', true)] },
+  { key: 'about', label: 'About page', image: about('heroImage', 'Image'), fields: [about('title', 'Heading', true), aboutIntro, about('approach', 'Our Approach text', true)] },
   ...defaultContent.brands.map<Slot>(b => ({
     key: `brand-${b.slug}`,
     label: `Brand card – ${b.name}`,

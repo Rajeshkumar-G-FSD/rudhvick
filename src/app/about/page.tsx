@@ -1,2 +1,2 @@
-import {GenericPage} from '@/components/Site';
-export default function Page(){return <GenericPage page="about"/>}
+import { AboutPage } from '@/components/AboutPage';
+export default function Page() { return <AboutPage />; }
