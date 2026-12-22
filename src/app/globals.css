@@ -143,3 +143,8 @@
 .tt-bar{height:1.1em;width:max(2px,.07em);border-radius:1px;vertical-align:-.2em}
 .tt-block{height:1.1em;width:.56em;border-radius:.06em;vertical-align:-.2em}
 .tt-underscore{height:max(2px,.075em);width:.56em;border-radius:1px;vertical-align:-.12em}
+
+/* Home banner grows with its text so the buttons are never cut off */
+.home-hero{height:auto;min-height:318px}
+.home-copy{padding-top:36px;padding-bottom:36px}
+.hero-actions{flex-wrap:wrap}
