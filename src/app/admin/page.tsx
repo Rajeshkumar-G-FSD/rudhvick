@@ -4,6 +4,7 @@ import { onAuthStateChanged, signInWithEmailAndPassword, signOut, type User } fr
 import { setDoc, serverTimestamp, collection, query, orderBy, onSnapshot, updateDoc, deleteDoc, doc, type Timestamp } from 'firebase/firestore';
 import { auth, db, contentRef, loadContent, toImageUrl, usernameToEmail, checkImage } from '@/lib/firebase';
 import { BrandProductsEditor } from '@/components/BrandProductsEditor';
+import { ProductCatalogueAdmin } from '@/components/ProductCatalogueAdmin';
 import { defaultContent, type SiteContent } from '@/lib/content';
 import { Header, Footer } from '@/components/Site';
 import { LeadsInbox } from '@/components/LeadsInbox';
@@ -33,10 +34,10 @@ const aboutIntro: Field = {
   get: c => (c.about?.paragraphs || []).join('\n\n'),
   set: (c, v) => ({ ...c, about: { ...c.about, paragraphs: v.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean) } }),
 };
-const mfgPage = (k: 'title' | 'description', label: string, multiline = false): Field => ({
+const mfgPage = (k: 'heroTitle' | 'heroAccent' | 'heroText', label: string, multiline = false): Field => ({
   label, multiline,
-  get: c => c.pages.manufacturing[k],
-  set: (c, v) => ({ ...c, pages: { ...c.pages, manufacturing: { ...c.pages.manufacturing, [k]: v } } }),
+  get: c => String(c.manufacturing[k] ?? ''),
+  set: (c, v) => ({ ...c, manufacturing: { ...c.manufacturing, [k]: v } }),
 });
 const mfgImage: Field = {
   label: 'Image',
@@ -47,7 +48,7 @@ const slots: Slot[] = [
   { key: 'home-hero', label: 'Home – main banner', image: home('heroImage', 'Image'), fields: [home('title', 'Heading', true), home('subline', 'Sub-line')] },
   { key: 'home-factory', label: 'Home – "Our Strength" section', image: home('factoryImage', 'Image'), fields: [home('strengthTitle', 'Heading'), home('strengthText', 'Description', true)] },
   { key: 'about', label: 'About page', image: about('heroImage', 'Image'), fields: [about('title', 'Heading', true), aboutIntro, about('approach', 'Our Approach text', true)] },
-  { key: 'manufacturing', label: 'Manufacturing page', image: mfgImage, fields: [mfgPage('title', 'Heading'), mfgPage('description', 'Description', true)] },
+  { key: 'manufacturing', label: 'Manufacturing page', image: mfgImage, fields: [mfgPage('heroTitle', 'Heading'), mfgPage('heroAccent', 'Heading – green line'), mfgPage('heroText', 'Intro', true)] },
   ...defaultContent.brands.map<Slot>(b => ({
     key: `brand-${b.slug}`,
     label: `Brand card – ${b.name}`,
@@ -247,6 +248,7 @@ export default function AdminPage() {
       <EnquiriesInbox />
 
       <BrandProductsEditor content={content} onSave={publish} onError={friendlyError} />
+      <ProductCatalogueAdmin content={content} onError={friendlyError} />
 
       <section className="admin-card">
         <h2>Front page images</h2>

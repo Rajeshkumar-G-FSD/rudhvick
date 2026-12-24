@@ -56,21 +56,27 @@ export const defaultContent = {
   },
   manufacturing:{
    heroImage:'/images/about-hero.jpg',
-   processTitle:'From fabric to finished garment',
-   processText:'Six stages, managed as one workflow.',
-   steps:[['Fabric Sourcing','Knitted and woven fabrics matched to how the garment will be used.'],['Product Development','Styles, colours, sizes and branding agreed with your team.'],['Cutting','Fabric cut to pattern across the full size range.'],['Stitching','Garments assembled to the agreed construction.'],['Finishing','Logos, trims, pressing and final checks.'],['Packing','Orders sorted, packed and prepared for delivery.']],
-   rangeTitle:'What we manufacture',
-   range:[
-    {title:'School Uniforms',text:'Knitted and woven uniforms, house wear and sportswear.',image:'/images/uniforms-woven.jpg',href:'/uniforms'},
-    {title:'Corporate Wear',text:'Polos, shirts and jackets carrying your company identity.',image:'/images/parque-cat-4.jpg',href:'/brands/parque'},
-    {title:'Industrial Workwear',text:'Work shirts, trousers, coveralls and hi-vis wear.',image:'/images/rezon-cat-4.jpg',href:'/brands/rezon'},
-    {title:'Fabrics',text:'Uniform, workwear and performance fabrics.',image:'/images/weavora-cat-6.jpg',href:'/brands/weavora'}
-   ],
-   qualityTitle:'Consistent quality in every order',
-   qualityImage:'/images/weavora-side.jpg',
-   quality:[['Fabric selection','Comfort, durability and colour considered from the start.'],['Custom branding','Logos, embroidery, colours and name tags.'],['Bulk orders','Planned for institutions, industries and brands.'],['Dependable delivery','One workflow from development to packing.']],
-   ctaTitle:'Planning a bulk order?',
-   ctaText:'Tell us the garment, quantity and branding you need, and our team will get back to you.'
+   eyebrow:'RIDHVICK APPARELS · MANUFACTURING',
+   heroTitle:'From fabric to finished garment.',
+   heroAccent:'One accountable partner.',
+   heroText:'Apparel manufacturing and uniform solutions for schools, institutions, businesses and brand partners — from product development through production and packing.',
+   proof:['KNITTED & WOVEN','INSTITUTIONAL APPAREL','B2B PARTNERSHIPS'],
+   approachTitle:'Manufacturing built around',
+   approachAccent:'your requirements.',
+   approachText:'Every institutional apparel programme has its own fabric, fit, colour, quantity and delivery requirements. We work with customers to translate those requirements into clear product specifications and a coordinated manufacturing workflow.',
+   processTitle:'A connected production process.',
+   processText:'From the first material decision to the final packed order.',
+   steps:[['Fabric sourcing & development','Material selection, fabric specifications, colour matching and sampling aligned to the intended end use.'],['Pattern making & cutting','Pattern planning, size specifications, marker preparation and controlled fabric cutting for consistent output.'],['Stitching & assembly','Garment construction and assembly across knitted and woven apparel, guided by approved samples and specifications.'],['Finishing & packing','Thread trimming, pressing, folding, size-wise sorting and order-specific packing before dispatch.']],
+   capabilitiesTitle:'Capabilities across apparel categories.',
+   capabilitiesText:'Our manufacturing focus spans knitted and woven products for institutional and commercial requirements.',
+   capabilities:[{title:'Knitted apparel',tags:['Polo T-shirts','Sportswear','Track pants','Sweatshirts','Activewear']},{title:'Woven apparel',tags:['Formal shirts','Trousers','Skirts','Pinafores','Blazers']},{title:'Institutional programmes',tags:['School uniforms','College uniforms','Corporate uniforms','Team apparel','Custom programmes']}],
+   qualityTitle:'Consistency is built into every stage.',
+   qualityText:'We focus on checking product specifications, measurements, construction details, appearance and packing requirements against the agreed order brief.',
+   quality:['Material & shade checks','Measurement verification','Stitching & construction review','Final garment & packing checks'],
+   ctaEyebrow:'LET’S BUILD YOUR PROGRAMME',
+   ctaTitle:'Have a product brief or bulk requirement?',
+   ctaText:'Tell us about the product, estimated quantity, specifications and delivery expectations.',
+   note:'Manufacturing capabilities, production volumes, certifications and lead times should be confirmed with the Ridhvick team before being stated as guaranteed commitments.'
   },
   pages:{about:{title:'About Ridhvick Apparels',description:'An apparel partner for institutions, industries and brands. We bring together product development, fabric sourcing, customisation and manufacturing to deliver dependable apparel solutions.'},manufacturing:{title:'Manufacturing',description:'From fabric sourcing and product development to cutting, stitching, finishing and packing, our manufacturing workflow is built for consistent quality and dependable delivery.'},catalogue:{title:'Product Catalogue',description:'Explore our apparel categories across school uniforms, corporate wear, industrial workwear, sportswear, T-shirts and branded fabrics. Select a brand to view its product range.'},contact:{title:'Contact Us',description:'Tell us about your institution, team or apparel requirement. Our team will get back to you with the right product and manufacturing solution.'}}
 };

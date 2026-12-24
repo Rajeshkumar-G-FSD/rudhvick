@@ -16,7 +16,7 @@ export function useSiteContent(){
  return content;
 }
 export function Header(){const c=useSiteContent();const [open,setOpen]=useState(false);return <header className="header"><Link className="logo" href="/"><span className="logo-mark">R</span><span className="logo-copy"><b>RIDHVICK<sup>®</sup></b><small>APPARELS</small></span></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle menu">{open?<X/>:<Menu/>}</button><nav className={open?'nav open':'nav'}>{c.navigation.map(n=>n.href==='/brands'?<BrandsMenu key={n.href} label={n.label} brands={c.brands} onNavigate={()=>setOpen(false)}/>:<Link key={n.href} href={n.href} onClick={()=>setOpen(false)}>{n.label}</Link>)}</nav><div className="header-actions"><Link className="nav-cta" href="/contact"><Mail size={18}/> B2B Enquiry</Link><Link className="admin-icon" href="/admin" aria-label="Admin panel" title="Admin panel"><UserCog size={20}/></Link></div></header>}
-/** "Our Brands" in the header: a brand list plus a large picture carousel (swipe, arrows, dots, or point at a brand). */
+/** "Our Brands" in the header (no arrow): opens on hover or the down-arrow key; brand list plus a large picture carousel (swipe, arrows, dots, or point at a brand). */
 function BrandsMenu({label,brands,onNavigate}:{label:string;brands:Brand[];onNavigate:()=>void}){
  const [open,setOpen]=useState(false);
  const [active,setActive]=useState(0);
@@ -34,7 +34,7 @@ function BrandsMenu({label,brands,onNavigate}:{label:string;brands:Brand[];onNav
   else if(e.key==='ArrowUp'&&open){e.preventDefault();openAndFocus(at<=0?l.length-1:at-1)}
   else if(e.key==='ArrowRight'&&open){e.preventDefault();show(active+1)}
   else if(e.key==='ArrowLeft'&&open){e.preventDefault();show(active-1)}
-  else if(e.key==='Escape'&&open){e.preventDefault();setOpen(false);ref.current?.querySelector<HTMLButtonElement>('.nav-drop-toggle')?.focus()}
+  else if(e.key==='Escape'&&open){e.preventDefault();setOpen(false);ref.current?.querySelector<HTMLAnchorElement>('.nav-drop-link')?.focus()}
  };
  const go=()=>{setOpen(false);onNavigate()};
  // Swipe / drag the big picture left or right (touch, pen or mouse).
@@ -43,8 +43,7 @@ function BrandsMenu({label,brands,onNavigate}:{label:string;brands:Brand[];onNav
  const onUp=(e:React.PointerEvent)=>{if(!swipe.current)return;const dx=e.clientX-swipe.current.x;swipe.current=null;setDrag(0);if(Math.abs(dx)>40)show(active+(dx<0?1:-1))};
  const b=brands[active];
  return <div ref={ref} className={'nav-drop'+(open?' open':'')} onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onKeyDown={onKey}>
-  <Link href="/brands" onClick={go}>{label}</Link>
-  <button type="button" className="nav-drop-toggle" aria-label={`Show ${label}`} aria-haspopup="menu" aria-expanded={open} onClick={()=>setOpen(o=>!o)}><span className="chevron">⌄</span></button>
+  <Link href="/brands" onClick={go} className="nav-drop-link" aria-haspopup="menu" aria-expanded={open}>{label}</Link>
   <div className="nav-drop-menu">
    <div className="nav-drop-list" role="menu">
     {brands.map((x,i)=><Link key={x.slug} role="menuitem" href={brandHref(x.slug)} onClick={go} onMouseEnter={()=>show(i)} onFocus={()=>show(i)} className={i===active?'active':''}><span className="nav-drop-logo">{x.logo}</span><span><b>{x.name}</b><small>{x.tagline}</small></span></Link>)}
