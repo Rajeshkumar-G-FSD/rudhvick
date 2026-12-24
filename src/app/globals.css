@@ -386,3 +386,60 @@
 /* Phone fixes */
 @media(max-width:720px){.solution-photo{background-position:78% center}}
 @media(max-width:600px){.factory-photo-main{padding-bottom:92px}.factory-photo-main>span{font-size:22px}}
+
+/* ===== RIDHVICK UNIFORMS header & footer (/uniforms), from the brand site ===== */
+.uh-header{height:62px;background:#fff;position:sticky;top:0;z-index:30;border-bottom:1px solid #e8ebf0}
+.uh-inner{height:100%;max-width:1440px;margin:auto;padding:0 3.4%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.uh-brand{display:flex;align-items:center;gap:9px;min-width:230px}
+.uh-mark{font-size:48px;font-weight:900;line-height:.8;font-style:italic;letter-spacing:-9px;color:#0b2447;text-shadow:-5px 5px 0 #4b9d16;padding-right:8px;transform:skew(-12deg)}
+.uh-words{display:flex;flex-direction:column;line-height:.98;letter-spacing:.3px}
+.uh-words strong{font-size:22px;font-weight:900;color:#10213d}
+.uh-words b{font-size:19px;letter-spacing:1.5px;color:#378b0b}
+.uh-nav{display:flex;align-items:center;height:100%;gap:clamp(18px,3.3vw,48px);font-size:14px;font-weight:800;white-space:nowrap;color:#071a39}
+.uh-nav>a,.uh-drop-btn{position:relative;display:flex;align-items:center;height:100%}
+.uh-nav>a:hover,.uh-drop-btn:hover,.uh-drop.open .uh-drop-btn{color:#267a08}
+.uh-nav>a.active{color:#267a08}
+.uh-nav>a.active:after{content:"";position:absolute;height:4px;border-radius:5px;background:#388d0d;bottom:8px;left:0;right:0}
+.uh-drop{position:relative;height:100%;display:flex;align-items:center}
+.uh-drop-btn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;gap:4px}
+.uh-chevron{transition:transform .2s}.uh-drop.open .uh-chevron{transform:rotate(180deg)}
+.uh-drop-menu{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);min-width:220px;background:#fff;border:1px solid #dce2eb;border-radius:12px;box-shadow:0 18px 40px rgba(7,22,49,.16);padding:8px;display:grid;gap:2px;opacity:0;visibility:hidden;transition:opacity .18s,transform .18s,visibility .18s;z-index:40}
+.uh-drop-menu::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.uh-drop.open .uh-drop-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.uh-drop-menu a{padding:9px 12px;border-radius:8px;font-weight:600;font-size:14px}
+.uh-drop-menu a b{color:#267a08}
+.uh-drop-menu a:hover,.uh-drop-menu a:focus{background:#eef6e8;color:#071a39;outline:none}
+.uh-actions{display:flex;align-items:center;gap:10px}
+.uh-cta{display:inline-flex;align-items:center;gap:8px;background:#071d3d;color:#fff;border-radius:9px;padding:10px 17px;font-size:14px;font-weight:800;white-space:nowrap;box-shadow:0 3px 6px #00152d25}
+.uh-admin{display:grid;place-items:center;width:40px;height:40px;border:1px solid #dce2eb;border-radius:9px;color:#071d3d}
+.uh-toggle{display:none;background:none;border:0;color:#071d3d;cursor:pointer}
+.uni-page section[id],.uni-card[id]{scroll-margin-top:80px}
+.uh-footer{background:#061c39;color:#fff;padding:22px 4% 16px}
+.uh-footer-inner{max-width:1400px;margin:auto;display:grid;grid-template-columns:1.3fr .8fr .9fr 1.25fr;gap:35px;align-items:center}
+.uh-brand-footer{border-right:2px solid #d3deea;min-height:68px}
+.uh-brand-footer .uh-mark{font-size:52px;color:#fff}
+.uh-brand-footer .uh-words strong{font-size:25px;color:#fff}
+.uh-brand-footer .uh-words b{font-size:20px}
+.uh-col{display:flex;flex-direction:column;gap:6px;font-size:13px}
+.uh-col h3{font-size:15px;margin:0 0 2px}
+.uh-col a,.uh-col span{color:#f2f5fa;display:inline-flex;align-items:center;gap:8px}
+.uh-col a:hover{color:#8fd45f}
+.uh-contact{border-left:2px solid #d3deea;padding-left:42px}
+.uh-footer-base{max-width:1400px;margin:18px auto 0;padding-top:12px;border-top:1px solid #34425b;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;color:#b9c4d7}
+.uh-footer-base a{color:#fff;font-weight:700}
+@media(max-width:1100px){.uh-inner{gap:12px}.uh-brand{min-width:175px}.uh-words strong{font-size:18px}.uh-words b{font-size:14px}.uh-nav{gap:14px;font-size:12px}.uh-cta{padding:9px 11px;font-size:12px}}
+@media(max-width:860px){
+ .uh-header{height:60px}.uh-inner{padding:0 14px}.uh-brand{min-width:0}.uh-mark{font-size:38px}
+ .uh-toggle{display:block;margin-left:auto}
+ .uh-nav{display:none;position:absolute;top:60px;left:0;right:0;height:auto;max-height:calc(100dvh - 60px);overflow-y:auto;background:#fff;padding:12px 22px 18px;box-shadow:0 10px 20px #07163120;flex-direction:column;align-items:stretch;gap:0;font-size:15px}
+ .uh-nav.open{display:flex}
+ .uh-nav>a,.uh-drop-btn{height:auto;padding:11px 0}.uh-nav>a.active:after{display:none}
+ .uh-drop{flex-direction:column;align-items:stretch;height:auto}
+ .uh-drop-menu{position:static;transform:none;min-width:0;box-shadow:none;border:0;border-left:3px solid #4b9d16;border-radius:0;padding:0 0 6px 10px;display:none;opacity:1;visibility:visible}
+ .uh-drop-menu::before{display:none}
+ .uh-drop.open .uh-drop-menu{display:grid;transform:none}
+ .uh-cta span{display:none}.uh-cta{padding:10px 12px}
+ .uh-footer-inner{grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+ .uh-brand-footer{grid-column:1/-1;border:0;border-bottom:1px solid #8c9aab;padding-bottom:12px}
+ .uh-contact{border:0;padding:0;grid-column:1/-1}
+}

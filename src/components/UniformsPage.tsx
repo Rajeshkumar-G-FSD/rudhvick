@@ -1,18 +1,19 @@
 'use client';
 import Link from 'next/link';
 import { ArrowRight, LayoutGrid, Grid3x3, Feather, ShieldCheck, Factory, School, Mail, type LucideIcon } from 'lucide-react';
-import { Header, Footer, useSiteContent } from '@/components/Site';
+import { useSiteContent } from '@/components/Site';
+import { UniformsHeader, UniformsFooter } from '@/components/UniformsChrome';
 import { ZoomPhoto } from '@/components/ZoomPhoto';
 import { AnimHeading, AnimText } from '@/components/anim';
 
 type Item = { title: string; text: string; image: string };
 const featureIcons: LucideIcon[] = [Grid3x3, Feather, ShieldCheck, Factory];
 
-function ProductCards({ items }: { items: Item[] }) {
+function ProductCards({ items, idPrefix }: { items: Item[]; idPrefix: string }) {
   return (
     <div className="uni-cards">
-      {items.map(x => (
-        <div className="uni-card" key={x.title}>
+      {items.map((x, i) => (
+        <div className="uni-card" key={x.title} id={`${idPrefix}-${i}`}>
           <ZoomPhoto className="uni-card-photo" src={x.image} label={x.title}/>
           <div className="uni-card-body">
             <b>{x.title}</b>
@@ -32,7 +33,7 @@ export function UniformsPage() {
   const brand = c.brands.find(b => b.slug === 'avro');
   return (
     <>
-      <Header />
+      <UniformsHeader />
       <main className="uni-page">
         <div className="breadcrumb"><Link href="/">Home</Link> › <Link href="/brands">Our Brands</Link> › <b>{brand?.name || 'RIDHVICK UNIFORMS'}</b></div>
 
@@ -48,7 +49,7 @@ export function UniformsPage() {
           <ZoomPhoto className="uni-hero-photo" src={u.heroImage} label="Students in Ridhvick uniforms" />
         </section>
 
-        <section className="uni-features">
+        <section className="uni-features" id="capabilities">
           {u.features.map(([t, d], i) => { const I = featureIcons[i % featureIcons.length]; return <div key={t}><I size={40} strokeWidth={1.5} /><div><b>{t}</b><small>{d}</small></div></div>; })}
         </section>
 
@@ -74,12 +75,12 @@ export function UniformsPage() {
 
         <section className="uni-section" id="knitted">
           <div className="uni-head"><div><AnimHeading text={u.knittedTitle} /><span className="uni-rule" /></div><a href="#all-products">View All Knitted Products <ArrowRight size={16} /></a></div>
-          <ProductCards items={u.knittedItems} />
+          <ProductCards items={u.knittedItems} idPrefix="knitted" />
         </section>
 
         <section className="uni-section" id="woven">
           <div className="uni-head"><div><AnimHeading text={u.wovenTitle} /><span className="uni-rule" /></div><a href="#all-products">View All Woven Products <ArrowRight size={16} /></a></div>
-          <ProductCards items={u.wovenItems} />
+          <ProductCards items={u.wovenItems} idPrefix="woven" />
         </section>
 
         {brand && brand.categories.length > 0 && (
@@ -95,7 +96,7 @@ export function UniformsPage() {
           <Link className="uni-btn green" href="/contact"><Mail size={18} /> Start an Enquiry <ArrowRight size={16} /></Link>
         </section>
       </main>
-      <Footer />
+      <UniformsFooter />
     </>
   );
 }
