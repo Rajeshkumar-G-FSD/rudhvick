@@ -44,6 +44,9 @@ function updateNavigation(saved: SiteContent['navigation']): SiteContent['naviga
   return [...kept.slice(0, at), { label: 'Uniforms', href: '/uniforms' }, ...kept.slice(at)];
 }
 
+/** Brands taken off the website; dropped even if still in the saved content. */
+export const REMOVED_BRANDS = ['rezon'];
+
 /** Fill in anything missing from the saved copy with the built-in defaults. */
 export function mergeContent(saved: Partial<SiteContent> | undefined): SiteContent {
   if (!saved) return defaultContent;
@@ -52,11 +55,11 @@ export function mergeContent(saved: Partial<SiteContent> | undefined): SiteConte
     ...saved,
     navigation: updateNavigation(saved.navigation || defaultContent.navigation),
     company: { ...defaultContent.company, ...saved.company },
-    home: { ...defaultContent.home, ...saved.home },
+    home: { ...defaultContent.home, ...saved.home, stats: (saved.home?.stats || defaultContent.home.stats).map(s => (s === '6 Premium Brands' ? '5 Premium Brands' : s)) },
     about: { ...defaultContent.about, ...saved.about },
     uniforms: { ...defaultContent.uniforms, ...saved.uniforms },
     manufacturing: { ...defaultContent.manufacturing, ...saved.manufacturing },
-    brands: renameAvro(saved.brands || defaultContent.brands),
+    brands: renameAvro((saved.brands || defaultContent.brands).filter(b => !REMOVED_BRANDS.includes(b.slug))),
     pages: { ...defaultContent.pages, ...saved.pages },
   } as SiteContent;
 }

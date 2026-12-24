@@ -98,7 +98,7 @@ export function ChatAssistant() {
     setStep('name');
   }
   const menuChips: Chip[] = [
-    { label: '🏷️ Our brands', run: () => { user('Our brands'); bot(<div><b>Our 6 brands</b><ul>{c.brands.map(b => <li key={b.slug}><b>{b.name}</b> – {b.tagline}</li>)}</ul><p>Tap a brand below to know more.</p></div>); setStep('chat'); setBrandChips(true); } },
+    { label: '🏷️ Our brands', run: () => { user('Our brands'); bot(<div><b>Our {c.brands.length} brands</b><ul>{c.brands.map(b => <li key={b.slug}><b>{b.name}</b> – {b.tagline}</li>)}</ul><p>Tap a brand below to know more.</p></div>); setStep('chat'); setBrandChips(true); } },
     { label: '👕 Products', run: () => { user('Products'); bot(<div><b>Product range</b>{c.brands.map(b => <p key={b.slug}><b>{b.name}:</b> {b.categories.slice(1, 5).map(x => x.title).join(', ')}…</p>)}</div>); } },
     { label: '🧵 Materials & fabrics', run: () => { user('Materials & fabrics'); bot(materialsAnswer(c)); } },
     { label: '📅 Book a meeting / Get a quote', run: () => { user('Book a meeting / Get a quote'); startEnquiry(); } },

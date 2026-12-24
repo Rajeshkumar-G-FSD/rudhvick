@@ -38,7 +38,7 @@ function BrandsMenu({label,brands,onNavigate}:{label:string;brands:Brand[];onNav
  };
  const go=()=>{setOpen(false);onNavigate()};
  // In the phone menu the first tap on "Our Brands" opens the brand list; tapping again goes to the brands page.
- const tapLink=(e:React.MouseEvent)=>{if(!open&&window.matchMedia('(max-width:720px)').matches){e.preventDefault();setOpen(true);return}go()};
+ const tapLink=(e:React.MouseEvent)=>{if(!open&&window.matchMedia('(max-width:1100px)').matches){e.preventDefault();setOpen(true);return}go()};
  // Swipe / drag the big picture left or right (touch, pen or mouse).
  const onDown=(e:React.PointerEvent)=>{swipe.current={x:e.clientX,id:e.pointerId};(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)};
  const onMove=(e:React.PointerEvent)=>{if(swipe.current)setDrag(e.clientX-swipe.current.x)};
