@@ -293,3 +293,14 @@
 .brand-card-photo{transition:transform .5s cubic-bezier(.22,1,.36,1)}
 .brand-card:hover .brand-card-photo,.brand-card:focus-visible .brand-card-photo{transform:scale(1.15)}
 @media(prefers-reduced-motion:reduce){.brand-card-photo{transition:none}.brand-card:hover .brand-card-photo{transform:none}}
+
+/* Picture that follows the mouse over a brand name */
+.cursor-preview{position:fixed;z-index:80;pointer-events:none;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 18px 44px rgba(7,22,49,.28);border:3px solid #fff;animation:cursor-preview-in .18s ease-out}
+.cursor-preview div{width:100%;height:100%;background:center/cover no-repeat;transform:scale(2.5);transition:transform-origin .12s ease-out;animation:cursor-preview-zoom .45s cubic-bezier(.22,1,.36,1)}
+.cursor-preview em{position:absolute;top:8px;right:8px;font-style:normal;font-size:12px;font-weight:800;color:var(--navy);background:rgba(255,255,255,.9);border-radius:10px;padding:2px 8px}
+@keyframes cursor-preview-zoom{from{transform:scale(1)}to{transform:scale(2.5)}}
+.cursor-preview span{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;background:linear-gradient(transparent,rgba(6,27,67,.85));color:#fff;font-weight:800;font-size:14px;letter-spacing:.5px}
+@keyframes cursor-preview-in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+.brand-card{cursor:zoom-in}
+@media(hover:none){.cursor-preview{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor-preview,.cursor-preview div{animation:none}}
