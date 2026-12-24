@@ -19,7 +19,7 @@ export function AboutPage() {
     <>
       <Header />
       <main className="about-page">
-        <div className="breadcrumb"><Link href="/">Home</Link> › <b>About</b></div>
+        <div className="breadcrumb"><Link href="/">Home</Link> › <b>About us</b></div>
         <section className="about-hero">
           <div className="about-copy">
             <small><AnimType text={a.eyebrow}/></small>

@@ -5,6 +5,7 @@ import { setDoc, serverTimestamp, collection, query, orderBy, onSnapshot, update
 import { auth, db, contentRef, loadContent, toImageUrl, usernameToEmail, checkImage } from '@/lib/firebase';
 import { BrandProductsEditor } from '@/components/BrandProductsEditor';
 import { ProductCatalogueAdmin } from '@/components/ProductCatalogueAdmin';
+import { CATALOGUE_BRANDS } from '@/lib/catalogue';
 import { defaultContent, type SiteContent } from '@/lib/content';
 import { Header, Footer } from '@/components/Site';
 import { LeadsInbox } from '@/components/LeadsInbox';
@@ -44,6 +45,12 @@ const mfgImage: Field = {
   get: c => c.manufacturing.heroImage,
   set: (c, v) => ({ ...c, manufacturing: { ...c.manufacturing, heroImage: v } }),
 };
+/** Photo for a brand's card in "Our Brands" on the Catalogue page; falls back to the brand's main picture. */
+const catalogueImage = (slug: string): Field => ({
+  label: 'Image',
+  get: c => { const b = c.brands.find(x => x.slug === slug); return b?.catalogueImage || b?.heroImage || ''; },
+  set: (c, v) => ({ ...c, brands: c.brands.map(x => (x.slug === slug ? { ...x, catalogueImage: v } : x)) }),
+});
 const slots: Slot[] = [
   { key: 'home-hero', label: 'Home – main banner', image: home('heroImage', 'Image'), fields: [home('title', 'Heading', true), home('subline', 'Sub-line')] },
   { key: 'home-factory', label: 'Home – "Our Strength" section', image: home('factoryImage', 'Image'), fields: [home('strengthTitle', 'Heading'), home('strengthText', 'Description', true)] },
@@ -54,6 +61,12 @@ const slots: Slot[] = [
     label: `Brand card – ${b.name}`,
     image: brand(b.slug, 'heroImage', 'Image'),
     fields: [brand(b.slug, 'name', 'Brand name'), brand(b.slug, 'tagline', 'Title (shown on card)'), brand(b.slug, 'description', 'Description (brand page)', true)],
+  })),
+  ...CATALOGUE_BRANDS.map<Slot>(m => ({
+    key: `catalogue-${m.slug}`,
+    label: `Catalogue "Our Brands" – ${defaultContent.brands.find(b => b.slug === m.slug)?.name || m.slug.toUpperCase()}`,
+    image: catalogueImage(m.slug),
+    fields: [],
   })),
 ];
 

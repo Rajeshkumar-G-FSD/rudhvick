@@ -38,7 +38,7 @@ export function CataloguePage() {
   useEffect(() => { loadPublishedProducts().then(setProducts); }, []);
 
   // Catalogue brands, using each brand's current name and photo from the site content.
-  const brands = CATALOGUE_BRANDS.map(meta => { const b = c.brands.find(x => x.slug === meta.slug); return b && { ...meta, name: b.name, image: b.heroImage, code: brandCode(meta.slug) }; }).filter(Boolean) as (typeof CATALOGUE_BRANDS[number] & { name: string; image: string; code: string })[];
+  const brands = CATALOGUE_BRANDS.map(meta => { const b = c.brands.find(x => x.slug === meta.slug); return b && { ...meta, name: b.name, image: b.catalogueImage || b.heroImage, code: brandCode(meta.slug) }; }).filter(Boolean) as (typeof CATALOGUE_BRANDS[number] & { name: string; image: string; code: string })[];
   const brand = brands.find(b => b.slug === brandSlug);
   const brandProducts = useMemo(() => products.filter(p => brand && p.brand === brand.code), [products, brand]);
 

@@ -33,7 +33,10 @@ function renameAvro(brands: SiteContent['brands']): SiteContent['brands'] {
 }
 
 /** Menus saved before the Sustainability page was removed: drop that link and add Uniforms. Later menu edits in admin are kept. */
-function updateNavigation(nav: SiteContent['navigation']): SiteContent['navigation'] {
+function updateNavigation(saved: SiteContent['navigation']): SiteContent['navigation'] {
+  // Old saved menus said "About" / "Contact"; show the newer "About us" / "Contact us".
+  const renamed: Record<string, string> = { About: 'About us', Contact: 'Contact us' };
+  const nav = saved.map(n => (renamed[n.label] ? { ...n, label: renamed[n.label] } : n));
   if (!nav.some(n => n.href === '/sustainability')) return nav;
   const kept = nav.filter(n => n.href !== '/sustainability');
   if (kept.some(n => n.href === '/uniforms')) return kept;
