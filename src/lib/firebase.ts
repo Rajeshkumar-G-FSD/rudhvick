@@ -32,16 +32,27 @@ function renameAvro(brands: SiteContent['brands']): SiteContent['brands'] {
     : b));
 }
 
+/** Menus saved before the Sustainability page was removed: drop that link and add Uniforms. Later menu edits in admin are kept. */
+function updateNavigation(nav: SiteContent['navigation']): SiteContent['navigation'] {
+  if (!nav.some(n => n.href === '/sustainability')) return nav;
+  const kept = nav.filter(n => n.href !== '/sustainability');
+  if (kept.some(n => n.href === '/uniforms')) return kept;
+  const at = kept.findIndex(n => n.href === '/brands') + 1 || kept.length;
+  return [...kept.slice(0, at), { label: 'Uniforms', href: '/uniforms' }, ...kept.slice(at)];
+}
+
 /** Fill in anything missing from the saved copy with the built-in defaults. */
 export function mergeContent(saved: Partial<SiteContent> | undefined): SiteContent {
   if (!saved) return defaultContent;
   return {
     ...defaultContent,
     ...saved,
+    navigation: updateNavigation(saved.navigation || defaultContent.navigation),
     company: { ...defaultContent.company, ...saved.company },
     home: { ...defaultContent.home, ...saved.home },
     about: { ...defaultContent.about, ...saved.about },
     uniforms: { ...defaultContent.uniforms, ...saved.uniforms },
+    manufacturing: { ...defaultContent.manufacturing, ...saved.manufacturing },
     brands: renameAvro(saved.brands || defaultContent.brands),
     pages: { ...defaultContent.pages, ...saved.pages },
   } as SiteContent;

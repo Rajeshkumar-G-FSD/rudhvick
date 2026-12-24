@@ -1,6 +1,6 @@
 # RIDHVICK APPARELS website
 
-A responsive Next.js website based on the supplied seven reference screenshots. Includes the home page, six brand pages (AVRO, PARQUE, REZON, WEAVORA, VAYRO and CREWON), About, Manufacturing, Product Catalogue, Sustainability and Contact pages, plus a protected admin editor.
+A responsive Next.js website based on the supplied seven reference screenshots. Includes the home page, six brand pages (AVRO, PARQUE, REZON, WEAVORA, VAYRO and CREWON), About, Manufacturing, Uniforms, Product Catalogue and Contact pages, plus a protected admin editor.
 
 ## Important handoff note
 
@@ -49,7 +49,7 @@ All starter content is in `src/lib/content.ts`. If Supabase is not configured, e
 - `/` – Home
 - `/brands` – Brand directory
 - `/brands/avro`, `/brands/parque`, `/brands/rezon`, `/brands/weavora`, `/brands/vayro`, `/brands/crewon`
-- `/about`, `/manufacturing`, `/catalogue`, `/sustainability`, `/contact`
+- `/about`, `/manufacturing`, `/uniforms`, `/catalogue`, `/contact`
 - `/admin` – protected content and image management
 
 ## Deploy

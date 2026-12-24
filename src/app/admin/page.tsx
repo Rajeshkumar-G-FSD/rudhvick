@@ -33,10 +33,21 @@ const aboutIntro: Field = {
   get: c => (c.about?.paragraphs || []).join('\n\n'),
   set: (c, v) => ({ ...c, about: { ...c.about, paragraphs: v.split(/\n\s*\n/).map(x => x.trim()).filter(Boolean) } }),
 };
+const mfgPage = (k: 'title' | 'description', label: string, multiline = false): Field => ({
+  label, multiline,
+  get: c => c.pages.manufacturing[k],
+  set: (c, v) => ({ ...c, pages: { ...c.pages, manufacturing: { ...c.pages.manufacturing, [k]: v } } }),
+});
+const mfgImage: Field = {
+  label: 'Image',
+  get: c => c.manufacturing.heroImage,
+  set: (c, v) => ({ ...c, manufacturing: { ...c.manufacturing, heroImage: v } }),
+};
 const slots: Slot[] = [
   { key: 'home-hero', label: 'Home – main banner', image: home('heroImage', 'Image'), fields: [home('title', 'Heading', true), home('subline', 'Sub-line')] },
   { key: 'home-factory', label: 'Home – "Our Strength" section', image: home('factoryImage', 'Image'), fields: [home('strengthTitle', 'Heading'), home('strengthText', 'Description', true)] },
   { key: 'about', label: 'About page', image: about('heroImage', 'Image'), fields: [about('title', 'Heading', true), aboutIntro, about('approach', 'Our Approach text', true)] },
+  { key: 'manufacturing', label: 'Manufacturing page', image: mfgImage, fields: [mfgPage('title', 'Heading'), mfgPage('description', 'Description', true)] },
   ...defaultContent.brands.map<Slot>(b => ({
     key: `brand-${b.slug}`,
     label: `Brand card – ${b.name}`,

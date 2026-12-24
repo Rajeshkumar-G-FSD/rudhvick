@@ -2,6 +2,7 @@
 import { PencilRuler, Layers, Shirt, Factory, GraduationCap, Building2, Tag, Target, type LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { Header, Footer, useSiteContent } from '@/components/Site';
+import { ZoomPhoto } from '@/components/ZoomPhoto';
 import { AnimHeading, AnimText, AnimType } from '@/components/anim';
 
 const doIcons: LucideIcon[] = [PencilRuler, Layers, Shirt, Factory];
@@ -25,7 +26,7 @@ export function AboutPage() {
             <AnimHeading as="h1" text={a.title}/>
             {a.paragraphs.map(p => <AnimText key={p} text={p}/>)}
           </div>
-          <div className="about-photo" style={{ backgroundImage: `url("${a.heroImage.replace(/"/g, '%22')}")` }} role="img" aria-label="Apparel production and uniforms" />
+          <ZoomPhoto className="about-photo" src={a.heroImage} label="Apparel production and uniforms" />
         </section>
         <section className="about-cards">
           <div className="about-card"><AnimHeading text="What We Do"/><IconRow items={a.whatWeDo} icons={doIcons} /></div>

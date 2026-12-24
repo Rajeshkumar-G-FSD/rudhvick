@@ -2,10 +2,10 @@
 import Link from 'next/link';
 import { ArrowRight, LayoutGrid, Grid3x3, Feather, ShieldCheck, Factory, School, Mail, type LucideIcon } from 'lucide-react';
 import { Header, Footer, useSiteContent } from '@/components/Site';
+import { ZoomPhoto } from '@/components/ZoomPhoto';
 import { AnimHeading, AnimText } from '@/components/anim';
 
 type Item = { title: string; text: string; image: string };
-const bg = (url: string) => ({ backgroundImage: `url("${url.replace(/"/g, '%22')}")` });
 const featureIcons: LucideIcon[] = [Grid3x3, Feather, ShieldCheck, Factory];
 
 function ProductCards({ items }: { items: Item[] }) {
@@ -13,7 +13,7 @@ function ProductCards({ items }: { items: Item[] }) {
     <div className="uni-cards">
       {items.map(x => (
         <div className="uni-card" key={x.title}>
-          <div className="uni-card-photo" style={bg(x.image)} role="img" aria-label={x.title} />
+          <ZoomPhoto className="uni-card-photo" src={x.image} label={x.title}/>
           <div className="uni-card-body">
             <b>{x.title}</b>
             <p>{x.text}</p>
@@ -45,7 +45,7 @@ export function UniformsPage() {
               <a className="uni-btn outline" href="#woven"><LayoutGrid size={17} /> Explore Woven Range <ArrowRight size={16} /></a>
             </div>
           </div>
-          <div className="uni-hero-photo" style={bg(u.heroImage)} role="img" aria-label="Students in Ridhvick uniforms" />
+          <ZoomPhoto className="uni-hero-photo" src={u.heroImage} label="Students in Ridhvick uniforms" />
         </section>
 
         <section className="uni-features">
@@ -66,7 +66,7 @@ export function UniformsPage() {
                   <p>{r.text}</p>
                   <a className="uni-btn green" href={`#${id}`}>View {r.title} <ArrowRight size={16} /></a>
                 </div>
-                <div className="uni-range-photo" style={bg(r.image)} role="img" aria-label={r.title} />
+                <ZoomPhoto className="uni-range-photo" src={r.image} label={r.title}/>
               </div>
             ))}
           </div>
@@ -85,7 +85,7 @@ export function UniformsPage() {
         {brand && brand.categories.length > 0 && (
           <section className="uni-section" id="all-products">
             <div className="uni-head"><div><AnimHeading text={brand.rangeTitle} /><span className="uni-rule" /></div></div>
-            <div className="category-grid">{brand.categories.map((cat, i) => <div className={'category-card ' + (i === 0 ? 'featured' : '')} key={cat.title}><div className="category-photo" style={bg(cat.image)} /><b>{cat.title}</b>{cat.subtitle && <small>{cat.subtitle}</small>}</div>)}</div>
+            <div className="category-grid">{brand.categories.map((cat, i) => <div className={'category-card ' + (i === 0 ? 'featured' : '')} key={cat.title}><ZoomPhoto className="category-photo" src={cat.image} label={cat.title}/><b>{cat.title}</b>{cat.subtitle && <small>{cat.subtitle}</small>}</div>)}</div>
           </section>
         )}
 
