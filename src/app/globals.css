@@ -282,8 +282,11 @@
  .nav-drop{flex-wrap:wrap;width:100%}
  .nav-drop-menu{position:static;width:100%;margin:6px 0 0;box-shadow:none;display:none;grid-template-columns:1fr;opacity:1;visibility:visible;transform:none}
  .nav-drop-menu::before{display:none}
- .nav-drop.open .nav-drop-menu{display:grid}
+ .nav-drop.open .nav-drop-menu{display:grid;transform:none}
  .nav-drop-preview{order:-1}
+ .nav-drop-stage{aspect-ratio:16/9}
+ .nav-drop-list a{white-space:normal}
+ .nav.open{max-height:calc(100dvh - 60px);overflow-y:auto;overscroll-behavior:contain}
 }
 
 /* Brand pictures zoom when the mouse is over the card */
@@ -379,3 +382,7 @@
 .pc-info{display:grid;gap:3px;min-width:0;flex:1}.pc-info span{font-size:12px;color:#5c6a7d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pc-info em{font-size:12px;color:#b54708;font-style:normal;font-weight:700}
 .pc-buttons{display:flex;gap:6px}.pc-buttons .btn{padding:8px 11px}
 @media(max-width:760px){.pc-form{grid-template-columns:1fr}.pc-preview{height:200px}.pc-fields{grid-template-columns:1fr}.pc-item{flex-wrap:wrap}.pc-buttons{width:100%;justify-content:flex-end}}
+
+/* Phone fixes */
+@media(max-width:720px){.solution-photo{background-position:78% center}}
+@media(max-width:600px){.factory-photo-main{padding-bottom:92px}.factory-photo-main>span{font-size:22px}}

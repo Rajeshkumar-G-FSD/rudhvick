@@ -128,7 +128,7 @@ export function CataloguePage() {
                 <div className="catalogue-v2-section-heading"><span>{brand.name.toUpperCase()}</span><h2>Explore Our {brand.slug === 'avro' ? 'School Uniform' : 'Product'} Collection</h2><p>{brand.note}</p></div>
                 <div className="catalogue-v2-main-grid">
                   {collections.map(x => {
-                    const fallback = brand.slug === 'avro' ? (x.sub.toLowerCase() === 'knitted' ? '/images/uniforms-knitted.jpg' : '/images/uniforms-woven.jpg') : brand.image;
+                    const fallback = brand.slug === 'avro' ? ((x.sub || '').toLowerCase() === 'knitted' ? '/images/uniforms-knitted.jpg' : '/images/uniforms-woven.jpg') : brand.image;
                     return (
                       <button className="catalogue-v2-main-tile" key={`${x.main}|${x.sub}`} onClick={() => { setMainName(x.main); setSubName(x.sub); setType(''); top(); }}>
                         <img src={tileImage(x.items, fallback)} alt="" />

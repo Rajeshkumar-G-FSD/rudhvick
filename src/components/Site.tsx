@@ -37,13 +37,15 @@ function BrandsMenu({label,brands,onNavigate}:{label:string;brands:Brand[];onNav
   else if(e.key==='Escape'&&open){e.preventDefault();setOpen(false);ref.current?.querySelector<HTMLAnchorElement>('.nav-drop-link')?.focus()}
  };
  const go=()=>{setOpen(false);onNavigate()};
+ // In the phone menu the first tap on "Our Brands" opens the brand list; tapping again goes to the brands page.
+ const tapLink=(e:React.MouseEvent)=>{if(!open&&window.matchMedia('(max-width:720px)').matches){e.preventDefault();setOpen(true);return}go()};
  // Swipe / drag the big picture left or right (touch, pen or mouse).
  const onDown=(e:React.PointerEvent)=>{swipe.current={x:e.clientX,id:e.pointerId};(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)};
  const onMove=(e:React.PointerEvent)=>{if(swipe.current)setDrag(e.clientX-swipe.current.x)};
  const onUp=(e:React.PointerEvent)=>{if(!swipe.current)return;const dx=e.clientX-swipe.current.x;swipe.current=null;setDrag(0);if(Math.abs(dx)>40)show(active+(dx<0?1:-1))};
  const b=brands[active];
- return <div ref={ref} className={'nav-drop'+(open?' open':'')} onMouseEnter={()=>setOpen(true)} onMouseLeave={()=>setOpen(false)} onKeyDown={onKey}>
-  <Link href="/brands" onClick={go} className="nav-drop-link" aria-haspopup="menu" aria-expanded={open}>{label}</Link>
+ return <div ref={ref} className={'nav-drop'+(open?' open':'')} onPointerEnter={e=>{if(e.pointerType==='mouse')setOpen(true)}} onPointerLeave={e=>{if(e.pointerType==='mouse')setOpen(false)}} onKeyDown={onKey}>
+  <Link href="/brands" onClick={tapLink} className="nav-drop-link" aria-haspopup="menu" aria-expanded={open}>{label}</Link>
   <div className="nav-drop-menu">
    <div className="nav-drop-list" role="menu">
     {brands.map((x,i)=><Link key={x.slug} role="menuitem" href={brandHref(x.slug)} onClick={go} onMouseEnter={()=>show(i)} onFocus={()=>show(i)} className={i===active?'active':''}><span className="nav-drop-logo">{x.logo}</span><span><b>{x.name}</b><small>{x.tagline}</small></span></Link>)}

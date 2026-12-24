@@ -112,7 +112,7 @@ export function ProductCatalogueAdmin({ content, onError }: { content: SiteConte
         {shown.map(p => (
           <div key={p.id} className={`pc-item ${p.published ? '' : 'draft'}`}>
             <div className="pc-thumb" style={bg(p.imageUrl)} />
-            <div className="pc-info"><b>{p.name}</b><span>{brandName(p.brand)} › {p.mainCategory} › {p.subcategory} › {p.category}</span>{!p.published && <em>Draft – hidden</em>}</div>
+            <div className="pc-info"><b>{p.name}</b><span>{p.mainCategory ? `${brandName(p.brand)} › ${p.mainCategory} › ${p.subcategory} › ${p.category}` : `${brandName(p.brand)} › Brand page "Product Range" tile (not in catalogue)`}</span>{!p.published && <em>Draft – hidden</em>}</div>
             <div className="pc-buttons">
               <button className="btn outline-dark" onClick={() => edit(p)} aria-label={`Edit ${p.name}`}><Pencil size={15} /></button>
               <button className="btn outline-dark" onClick={() => toggle(p)} title={p.published ? 'Unpublish' : 'Publish'}>{p.published ? <EyeOff size={15} /> : <Eye size={15} />} {p.published ? 'Unpublish' : 'Publish'}</button>

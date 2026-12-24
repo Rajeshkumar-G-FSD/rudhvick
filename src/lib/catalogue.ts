@@ -54,7 +54,11 @@ export async function loadPublishedProducts(): Promise<Product[]> {
   let live: Product[] = [];
   try {
     const snap = await getDocs(query(collection(db, 'products'), where('published', '==', true)));
-    live = snap.docs.map(d => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) }));
+    // The same collection also holds the brand pages' "Product Range" tiles, which have no catalogue
+    // categories: keep only real catalogue products, and make sure every text field is a string.
+    live = snap.docs.map(d => ({ id: d.id, ...(d.data() as Omit<Product, 'id'>) }))
+      .filter(p => typeof p.mainCategory === 'string' && p.mainCategory.trim() && typeof p.subcategory === 'string' && p.subcategory.trim())
+      .map(p => ({ ...p, name: String(p.name ?? ''), category: String(p.category || p.name || ''), imageUrl: String(p.imageUrl ?? '') }));
   } catch (e) {
     console.warn('Catalogue: using sample products –', (e as Error)?.message);
   }
