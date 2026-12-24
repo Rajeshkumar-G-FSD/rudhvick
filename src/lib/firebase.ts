@@ -24,6 +24,14 @@ export const contentRef = () => doc(db, 'site', 'content');
 export const ADMIN_EMAIL_DOMAIN = 'ridhvickapparels.in';
 export const usernameToEmail = (u: string) => (u.includes('@') ? u.trim() : `${u.trim().toLowerCase()}@${ADMIN_EMAIL_DOMAIN}`);
 
+/** AVRO was renamed RIDHVICK UNIFORMS. Saved copies still named "AVRO" get the new name; later edits in admin are kept. */
+function renameAvro(brands: SiteContent['brands']): SiteContent['brands'] {
+  const d = defaultContent.brands.find(b => b.slug === 'avro')!;
+  return brands.map(b => (b.slug === 'avro' && b.name === 'AVRO'
+    ? { ...b, name: d.name, logo: d.logo, rangeTitle: b.rangeTitle === 'AVRO Product Range' ? d.rangeTitle : b.rangeTitle }
+    : b));
+}
+
 /** Fill in anything missing from the saved copy with the built-in defaults. */
 export function mergeContent(saved: Partial<SiteContent> | undefined): SiteContent {
   if (!saved) return defaultContent;
@@ -33,6 +41,8 @@ export function mergeContent(saved: Partial<SiteContent> | undefined): SiteConte
     company: { ...defaultContent.company, ...saved.company },
     home: { ...defaultContent.home, ...saved.home },
     about: { ...defaultContent.about, ...saved.about },
+    uniforms: { ...defaultContent.uniforms, ...saved.uniforms },
+    brands: renameAvro(saved.brands || defaultContent.brands),
     pages: { ...defaultContent.pages, ...saved.pages },
   } as SiteContent;
 }

@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowUp, ArrowDown, Trash2, Plus, Save, Undo2, ExternalLink } from 'lucide-react';
 import { checkImage, toImageUrl } from '@/lib/firebase';
-import type { SiteContent, Category } from '@/lib/content';
+import { brandHref, type SiteContent, type Category } from '@/lib/content';
 
 type Props = { content: SiteContent; onSave: (next: SiteContent) => Promise<void>; onError: (e: unknown) => string };
 type Status = { kind: '' | 'ok' | 'err'; text: string };
@@ -109,7 +109,7 @@ export function BrandProductsEditor({ content, onSave, onError }: Props) {
       <div className="save-row">
         <span className={`slot-status ${status.kind}`}>{status.text || (dirty ? 'You have unsaved changes.' : '')}</span>
         <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-          <a className="btn outline-dark" href={`/brands/${brand.slug}`} target="_blank" rel="noreferrer"><ExternalLink size={15} /> View page</a>
+          <a className="btn outline-dark" href={brandHref(brand.slug)} target="_blank" rel="noreferrer"><ExternalLink size={15} /> View page</a>
           {dirty && <button className="btn outline-dark" disabled={busy} onClick={() => { setItems(JSON.parse(savedKey)); setLinks([]); setStatus({ kind: '', text: '' }); }}><Undo2 size={15} /> Discard</button>}
           <button className="btn navy" disabled={busy || !dirty} onClick={save}><Save size={16} /> {busy ? 'Working…' : 'Save product range'}</button>
         </div>

@@ -6,7 +6,7 @@ import { addDoc, collection, serverTimestamp } from 'firebase/firestore';
 import { MessageCircle, X, Send, ArrowRight } from 'lucide-react';
 import { db } from '@/lib/firebase';
 import { useSiteContent } from '@/components/Site';
-import type { SiteContent, Brand } from '@/lib/content';
+import { brandHref, type SiteContent, type Brand } from '@/lib/content';
 
 /* ---------- Options shown in the dropdowns (also checked by firestore.rules where noted) ---------- */
 export const COUNTRIES = [
@@ -40,7 +40,7 @@ type Chip = { label: string; run: () => void };
 
 /* ---------- Simple keyword answers from the site's own content ---------- */
 function brandCard(b: Brand) {
-  return <div><b>{b.name} – {b.tagline}</b><p>{b.description}</p><p><b>Products:</b> {b.categories.slice(1).map(c => c.title).join(', ')}</p><p><b>Ideal for:</b> {b.idealFor.slice(0, 4).join(', ')}</p><Link href={`/brands/${b.slug}`}>View {b.name} page <ArrowRight size={13} /></Link></div>;
+  return <div><b>{b.name} – {b.tagline}</b><p>{b.description}</p><p><b>Products:</b> {b.categories.slice(1).map(c => c.title).join(', ')}</p><p><b>Ideal for:</b> {b.idealFor.slice(0, 4).join(', ')}</p><Link href={brandHref(b.slug)}>View {b.name} page <ArrowRight size={13} /></Link></div>;
 }
 function materialsAnswer(c: SiteContent) {
   const w = c.brands.find(b => b.slug === 'weavora');
@@ -57,9 +57,9 @@ function search(q: string, c: SiteContent): ReactNode | null {
   if (/minimum|moq|min order/.test(s)) return <p>We handle bulk and institutional orders. Share your quantity in the enquiry and we’ll confirm the minimum for your product.</p>;
   const words = s.split(/\W+/).filter(w => w.length > 3);
   const hits = c.brands.flatMap(b => b.categories.filter(cat => words.some(w => cat.title.toLowerCase().includes(w) || (cat.subtitle || '').toLowerCase().includes(w))).map(cat => ({ b, cat })));
-  if (hits.length) return <div><b>Found these products:</b><ul>{hits.slice(0, 6).map(({ b, cat }) => <li key={b.slug + cat.title}>{cat.title} {cat.subtitle} – <Link href={`/brands/${b.slug}`}>{b.name}</Link></li>)}</ul></div>;
+  if (hits.length) return <div><b>Found these products:</b><ul>{hits.slice(0, 6).map(({ b, cat }) => <li key={b.slug + cat.title}>{cat.title} {cat.subtitle} – <Link href={brandHref(b.slug)}>{b.name}</Link></li>)}</ul></div>;
   const ideal = c.brands.filter(b => b.idealFor.some(x => words.some(w => x.toLowerCase().includes(w))));
-  if (ideal.length) return <div><b>Brands that suit you:</b><ul>{ideal.map(b => <li key={b.slug}><Link href={`/brands/${b.slug}`}>{b.name}</Link> – {b.tagline}</li>)}</ul></div>;
+  if (ideal.length) return <div><b>Brands that suit you:</b><ul>{ideal.map(b => <li key={b.slug}><Link href={brandHref(b.slug)}>{b.name}</Link> – {b.tagline}</li>)}</ul></div>;
   if (/^(hi|hello|hey|vanakkam|namaste)\b/.test(s)) return <p>Hello! 👋 How can I help you today?</p>;
   return null;
 }
