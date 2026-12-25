@@ -5,3 +5,8 @@ out
 !.env.example
 .DS_Store
 *.tsbuildinfo
+
+# cPanel static build
+.next-cpanel
+cpanel-upload
+ridhvick-cpanel-upload.zip

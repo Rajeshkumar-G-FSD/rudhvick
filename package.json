@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "build:cpanel": "STATIC_EXPORT=1 next build && node scripts/cpanel-extras.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
