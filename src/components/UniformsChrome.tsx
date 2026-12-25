@@ -71,7 +71,7 @@ export function UniformsHeader() {
 
 export function UniformsFooter() {
   const c = useSiteContent();
-  const tel = c.company.phone.replace(/[^\d+]/g, '');
+  const phones = [c.company.phone, c.company.phone2].filter(Boolean);
   return (
     <footer className="uh-footer" id="contact">
       <div className="uh-footer-inner">
@@ -92,7 +92,7 @@ export function UniformsFooter() {
         </div>
         <div className="uh-col uh-contact">
           <h3>Contact Us</h3>
-          <a href={`tel:${tel}`}><Phone size={14} /> {c.company.phone}</a>
+          {phones.map(n => <a key={n} href={`tel:${n.replace(/[^\d+]/g, '')}`}><Phone size={14} /> {n}</a>)}
           <a href={`mailto:${c.company.email}`}><Mail size={14} /> {c.company.email}</a>
           <span><MapPin size={14} /> {c.company.address}</span>
         </div>

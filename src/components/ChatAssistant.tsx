@@ -53,7 +53,7 @@ function search(q: string, c: SiteContent): ReactNode | null {
   if (brand) return brandCard(brand);
   if (/fabric|material|cotton|polyester|knit|cloth|gsm|blend/.test(s)) return materialsAnswer(c);
   if (/price|cost|rate|quote|quotation/.test(s)) return <p>Prices depend on fabric, quantity and branding. Tap <b>📅 Book a meeting / Get a quote</b> and our team will send you a quotation.</p>;
-  if (/contact|phone|call|email|address|location|where/.test(s)) return <p>📞 {c.company.phone}<br />✉️ {c.company.email}<br />📍 {c.company.address}</p>;
+  if (/contact|phone|call|email|address|location|where/.test(s)) return <p>📞 {c.company.phone}{c.company.phone2 && <><br />📞 {c.company.phone2}</>}<br />✉️ {c.company.email}<br />📍 {c.company.address}</p>;
   if (/minimum|moq|min order/.test(s)) return <p>We handle bulk and institutional orders. Share your quantity in the enquiry and we’ll confirm the minimum for your product.</p>;
   const words = s.split(/\W+/).filter(w => w.length > 3);
   const hits = c.brands.flatMap(b => b.categories.filter(cat => words.some(w => cat.title.toLowerCase().includes(w) || (cat.subtitle || '').toLowerCase().includes(w))).map(cat => ({ b, cat })));
