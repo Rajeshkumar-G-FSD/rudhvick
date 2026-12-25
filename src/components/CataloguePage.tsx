@@ -38,7 +38,7 @@ export function CataloguePage() {
   useEffect(() => { loadPublishedProducts().then(setProducts); }, []);
 
   // Catalogue brands, using each brand's current name and photo from the site content.
-  const brands = CATALOGUE_BRANDS.map(meta => { const b = c.brands.find(x => x.slug === meta.slug); return b && { ...meta, name: b.name, image: b.catalogueImage || b.heroImage, code: brandCode(meta.slug) }; }).filter(Boolean) as (typeof CATALOGUE_BRANDS[number] & { name: string; image: string; code: string })[];
+  const brands = CATALOGUE_BRANDS.map(meta => { const b = c.brands.find(x => x.slug === meta.slug); return b && { ...meta, name: b.name, tagline: b.tagline, image: b.catalogueImage || b.heroImage, code: brandCode(meta.slug) }; }).filter(Boolean) as (typeof CATALOGUE_BRANDS[number] & { name: string; tagline: string; image: string; code: string })[];
   const brand = brands.find(b => b.slug === brandSlug);
   const brandProducts = useMemo(() => products.filter(p => brand && p.brand === brand.code), [products, brand]);
 
@@ -106,12 +106,12 @@ export function CataloguePage() {
 
         {!brand ? (
           <section className="catalogue-v2-brands">
-            <div className="catalogue-v2-section-heading"><span>{brands.length} DISTINCT COLLECTIONS</span><AnimHeading text="Our Brands" align="center" /><p>Choose a brand to explore its collections.</p></div>
+            <div className="catalogue-v2-section-heading"><span>{brands.length} DISTINCT COLLECTIONS</span><AnimHeading text="Our Products" align="center" /><p>Choose a product range to explore its collections.</p></div>
             <div className="catalogue-v2-brand-grid">
               {brands.map(b => (
                 <button className="catalogue-v2-brand-card" key={b.slug} onClick={() => { setBrandSlug(b.slug); top(); }}>
                   <div className="catalogue-v2-brand-photo"><img src={b.image} alt="" /></div>
-                  <div className="catalogue-v2-brand-copy"><h3>{b.name}</h3><p>{b.description}</p><span>Explore collection <b>↗</b></span></div>
+                  <div className="catalogue-v2-brand-copy"><h3>{b.tagline}</h3><p>{b.description}</p><span>Explore collection <b>↗</b></span><small className="catalog-v2-brand-name">{b.name}<sup>®</sup></small></div>
                 </button>
               ))}
             </div>
@@ -175,7 +175,7 @@ export function CataloguePage() {
 
             <div className="catalogue-v2-back-row">
               <button onClick={() => { (type ? toTypes : collection ? toCollections : toBrands)(); top(); }}>← {type ? 'Back to product categories' : collection ? 'Back to brand collections' : 'All brands'}</button>
-              <button onClick={() => { toBrands(); top(); }}>Browse all brands</button>
+              <button onClick={() => { toBrands(); top(); }}>Browse all products</button>
             </div>
           </>
         )}

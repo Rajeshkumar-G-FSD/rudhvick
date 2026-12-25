@@ -45,7 +45,7 @@ const mfgImage: Field = {
   get: c => c.manufacturing.heroImage,
   set: (c, v) => ({ ...c, manufacturing: { ...c.manufacturing, heroImage: v } }),
 };
-/** Photo for a brand's card in "Our Brands" on the Catalogue page; falls back to the brand's main picture. */
+/** Photo for a brand's card in "Our Products" on the Catalogue page; falls back to the brand's main picture. */
 const catalogueImage = (slug: string): Field => ({
   label: 'Image',
   get: c => { const b = c.brands.find(x => x.slug === slug); return b?.catalogueImage || b?.heroImage || ''; },
@@ -64,7 +64,7 @@ const slots: Slot[] = [
   })),
   ...CATALOGUE_BRANDS.map<Slot>(m => ({
     key: `catalogue-${m.slug}`,
-    label: `Catalogue "Our Brands" – ${defaultContent.brands.find(b => b.slug === m.slug)?.name || m.slug.toUpperCase()}`,
+    label: `Catalogue "Our Products" – ${defaultContent.brands.find(b => b.slug === m.slug)?.name || m.slug.toUpperCase()}`,
     image: catalogueImage(m.slug),
     fields: [],
   })),

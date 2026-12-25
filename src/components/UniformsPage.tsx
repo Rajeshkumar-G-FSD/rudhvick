@@ -35,7 +35,7 @@ export function UniformsPage() {
     <>
       <UniformsHeader />
       <main className="uni-page">
-        <div className="breadcrumb"><Link href="/">Home</Link> › <Link href="/brands">Our Brands</Link> › <b>{brand?.name || 'RIDHVICK UNIFORMS'}</b></div>
+        <div className="breadcrumb"><Link href="/">Home</Link> › <Link href="/brands">Our Products</Link> › <b>{brand?.name || 'RIDHVICK UNIFORMS'}</b></div>
 
         <section className="uni-hero">
           <div className="uni-hero-copy">
